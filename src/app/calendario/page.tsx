@@ -21,11 +21,6 @@ import {
 } from 'lucide-react';
 import { useMaintenance } from '@/context/MaintenanceContext';
 import { TextileMachine } from '@/types/machine';
-import {
-  buildWhatsappTomorrowReminderMessage,
-  buildWhatsappUrl,
-  TomorrowTaskSummary,
-} from '@/lib/whatsapp';
 
 type PeriodFilter = 'DIA' | 'SEMANA' | 'MES' | 'TODAS';
 

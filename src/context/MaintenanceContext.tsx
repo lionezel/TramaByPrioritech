@@ -26,11 +26,6 @@ import {
   generateInitialMaintenanceLogs,
 } from '@/lib/seed-machines';
 import { getFirestoreDb } from '@/lib/firebase';
-import {
-  buildWhatsappMessageForReport,
-  buildWhatsappTomorrowReminderMessage,
-  TomorrowTaskSummary,
-} from '@/lib/whatsapp';
 
 export interface SimulatedWhatsappMessage {
   id: string;

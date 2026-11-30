@@ -1,0 +1,22 @@
+{
+  "hosting": {
+    "site": "trama-prioritech",
+    "public": "out",
+    "cleanUrls": true,
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/maquina/**",
+        "destination": "/maquina/MAQ-001.html"
+      },
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}
