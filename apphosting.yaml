@@ -1,0 +1,16 @@
+kind: AppHostingConfig
+schemaVersion: v1alpha
+
+env:
+  - variable: NODE_OPTIONS
+    value: --max-old-space-size=4096
+    availability:
+      - BUILD
+      - RUNTIME
+
+runConfig:
+  minInstances: 0
+  maxInstances: 2
+  concurrency: 80
+  cpu: 1
+  memoryMiB: 1024
