@@ -130,13 +130,22 @@ export function Navbar() {
     <>
       <header className="sticky top-0 z-40 bg-white border-b border-slate-200 print:hidden">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-6">
-            <div className="flex items-center gap-2">
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2.5">
               <Link
                 href="/"
-                className="font-bold text-base text-slate-900 tracking-tight"
+                className="flex items-center gap-2.5 group shrink-0"
               >
-                Mantenimiento Textil
+                <div className="w-9 h-9 rounded-full overflow-hidden border border-purple-200 bg-white shadow-xs shrink-0 flex items-center justify-center">
+                  <img
+                    src="/priori-logo.jpg"
+                    alt="Prioritech Logo"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <span className="text-[11px] font-semibold text-slate-500 tracking-wide uppercase whitespace-nowrap">
+                  BY: PRIORITECH
+                </span>
               </Link>
               {!isMechanicLoggedIn ? (
                 <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">

@@ -16,6 +16,7 @@ import {
 import { useMaintenance } from '@/context/MaintenanceContext';
 import { TextileMachine } from '@/types/machine';
 import { MachineFormModal } from '@/components/MachineFormModal';
+import { PlantDropdown } from '@/components/PlantDropdown';
 import { getDefaultMachineImage } from '@/lib/image-utils';
 import { getMachineHealthVisuals } from '@/lib/machine-health';
 
@@ -47,6 +48,12 @@ export default function HomeDashboardPage() {
   const urgenteCount = machinesWithHealth.filter((x) => x.health.level === 'URGENTE').length;
 
   const uniquePlantas = Array.from(new Set(machines.map((m) => m.planta))).filter(Boolean);
+  const countsByPlanta = machines.reduce<Record<string, number>>((acc, m) => {
+    if (m.planta) {
+      acc[m.planta] = (acc[m.planta] || 0) + 1;
+    }
+    return acc;
+  }, {});
 
   const nextMachineNumber =
     machines.length > 0 ? Math.max(...machines.map((m) => m.numeroMaquina)) + 1 : 1;
@@ -162,18 +169,14 @@ export default function HomeDashboardPage() {
         {machines.length > 0 && (
           <div className="flex items-center gap-2">
             {uniquePlantas.length > 1 && (
-              <select
+              <PlantDropdown
                 value={selectedPlanta}
-                onChange={(e) => setSelectedPlanta(e.target.value)}
-                className="bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-3 py-2"
-              >
-                <option value="TODAS">Todas las plantas</option>
-                {uniquePlantas.map((p) => (
-                  <option key={p} value={p}>
-                    {p.split(' - ')[0]}
-                  </option>
-                ))}
-              </select>
+                onChange={setSelectedPlanta}
+                plantas={uniquePlantas}
+                countsByPlanta={countsByPlanta}
+                totalCount={machines.length}
+                align="left"
+              />
             )}
 
             <div className="relative flex-1 sm:w-52">

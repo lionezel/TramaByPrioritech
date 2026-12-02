@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { QRCodeSVG } from 'qrcode.react';
 import { Printer, ExternalLink } from 'lucide-react';
 import { useMaintenance } from '@/context/MaintenanceContext';
+import { PlantDropdown } from '@/components/PlantDropdown';
 
 function QRLabelsContent() {
   const { machines } = useMaintenance();
@@ -23,6 +24,12 @@ function QRLabelsContent() {
   }, []);
 
   const uniquePlantas = Array.from(new Set(machines.map((m) => m.planta))).filter(Boolean);
+  const countsByPlanta = machines.reduce<Record<string, number>>((acc, m) => {
+    if (m.planta) {
+      acc[m.planta] = (acc[m.planta] || 0) + 1;
+    }
+    return acc;
+  }, {});
 
   const filteredMachines = machines.filter((m) => {
     if (selectedPlanta !== 'TODAS' && m.planta !== selectedPlanta) return false;
@@ -73,18 +80,14 @@ function QRLabelsContent() {
 
         <div>
           <label className="block text-slate-500 mb-1">Planta</label>
-          <select
+          <PlantDropdown
             value={selectedPlanta}
-            onChange={(e) => setSelectedPlanta(e.target.value)}
-            className="w-full bg-white border border-slate-200 rounded-lg px-3 py-2 text-slate-900"
-          >
-            <option value="TODAS">Todas las plantas ({machines.length})</option>
-            {uniquePlantas.map((p) => (
-              <option key={p} value={p}>
-                {p}
-              </option>
-            ))}
-          </select>
+            onChange={setSelectedPlanta}
+            plantas={uniquePlantas}
+            countsByPlanta={countsByPlanta}
+            totalCount={machines.length}
+            fullWidth
+          />
         </div>
 
         <div>

@@ -42,6 +42,15 @@ export function compressImageFile(
   });
 }
 
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
 /**
  * Subtle, soft pastel illustration for a textile machine when no custom photo is uploaded.
  * Shifts its soft background tint based on maintenance proximity ('ok' | 'soon' | 'urgent').
@@ -71,6 +80,9 @@ export function getDefaultMachineImage(
     strokeAccent = '#4F46E5';
   }
 
+  const safeTitle = escapeXml(`${marca} ${modelo}`.trim());
+  const safeCategoria = escapeXml(categoria.trim());
+
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="600" height="320">
     <defs>
       <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -96,8 +108,8 @@ export function getDefaultMachineImage(
     <line x1="208" y1="172" x2="208" y2="206" stroke="${strokeAccent}" stroke-width="2.5" stroke-opacity="0.8"/>
     <rect x="198" y="198" width="20" height="4" rx="2" fill="${strokeAccent}" opacity="0.75"/>
     <!-- Subtle Caption -->
-    <text x="300" y="270" font-family="sans-serif" font-weight="600" font-size="14" fill="#334155" text-anchor="middle">${marca} ${modelo}</text>
-    <text x="300" y="290" font-family="sans-serif" font-weight="500" font-size="11.5" fill="${strokeAccent}" opacity="0.85" text-anchor="middle">${categoria}</text>
+    <text x="300" y="270" font-family="sans-serif" font-weight="600" font-size="14" fill="#334155" text-anchor="middle">${safeTitle}</text>
+    <text x="300" y="290" font-family="sans-serif" font-weight="500" font-size="11.5" fill="${strokeAccent}" opacity="0.85" text-anchor="middle">${safeCategoria}</text>
   </svg>`;
 
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
